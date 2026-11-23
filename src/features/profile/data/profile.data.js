@@ -21,6 +21,7 @@ import { formatMoney } from "@/shared/utils/formatMoney";
 
 // Data
 import { days } from "@/shared/data/days.data";
+import { SELF_PAYROLL_VISIBLE } from "@/shared/data/selfPayroll.data";
 
 // ─────────────────────────────────────────────
 // Tablar
@@ -34,7 +35,10 @@ import { days } from "@/shared/data/days.data";
 export const PROFILE_TABS = [
   { value: "main", label: "Asosiy" },
   { value: "workload", label: "Dars jadvali", roles: ["teacher"] },
-  { value: "payroll", label: "Oylik" },
+  // ⚠️ "Oylik" tabi xodimga YOPIQ (`selfPayroll.data.js`): ro'yxatda
+  // bo'lmagani uchun `?tab=payroll` havolasi ham "Asosiy" ni ochadi
+  // (`resolveTab`) — bo'sh tab ochilib "yuklab bo'lmadi" chiqmaydi.
+  ...(SELF_PAYROLL_VISIBLE ? [{ value: "payroll", label: "Oylik" }] : []),
 ];
 
 /** URL'dagi `?tab=` qiymati ro'yxatda bo'lmasa — birinchi tab. */
